@@ -18,4 +18,14 @@
 
 # JSON Cleanup Sprint: One Program, Perfect Output
 
-Entry for make.fun `u-kiencx-json-cleanup-sprint-one-program-perfect-7c6c2a88` ($2 pool, closes 2026-12-20 06:35 Beijing). Entry text is a Node.js 22 program (547/1000 chars): one Map pass keeps first record per id, numeric sort handles negatives and large safe integers, all fields preserved, empty array returns [].
+Entry for the make.fun bounty
+`u-kiencx-json-cleanup-sprint-one-program-perfect-7c6c2a88`.
+
+`main.py` writes the judged Node.js 22 program to `entry.txt`.
+That program reads a JSON array from stdin, keeps the first
+record for each `id`, sorts survivors by ascending numeric id
+(negatives and large safe integers handled numerically), and
+writes the result to stdout with every field preserved.
+
+Design: one `Map` pass for first-wins deduplication, then a
+numeric comparator sort.  Standard library only, no network.
